@@ -1,66 +1,80 @@
 package Busqueda;
 
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class C_BusquedaBinaria {
-	public static void main(String[] args) throws InterruptedException {
-		Scanner entrada = new Scanner (System.in);
-		
-		// Arreglo de números ORDENADOS
-		int[] numeros = { 3, 7, 12, 18, 23, 27, 31, 36, 42, 50, 58, 63, 71, 75, 80 };
 
-		// Número que queremos buscar
-		System.out.println("Ingrese el número a buscar: ");
-		int buscado = entrada.nextInt();
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+        
+        // Arreglo de números completamente DESORDENADO
+        int[] arrayDeNumeros = { 42, 3, 75, 18, 58, 27, 7, 36, 12, 50, 23, 71, 31, 63, 80 };
+        
+        // Impresión antes de ordenar usando for-each
+        System.out.print("Arreglo original (desordenado): [");
+        for (int num : arrayDeNumeros) {
+            System.out.print(num + " ");
+        }
+        System.out.println("]");
+        
+        /* 
+         * NOTA: Para ordenar este arreglo también se podría haber utilizado un algoritmo manual 
+         * como el Método de Inserción (Insertion Sort), el cual va colocando cada elemento 
+         * en su posición correcta recorriendo el array. Sin embargo, para mayor eficiencia 
+         * y velocidad de desarrollo, utilizamos la herramienta nativa de Java.
+         */
+        Arrays.sort(arrayDeNumeros);
+        
+        // Impresión después de ordenar usando for-each
+        System.out.print("Arreglo ordenado con Arrays.sort(): [");
+        for (int num : arrayDeNumeros) {
+            System.out.print(num + " ");
+        }
+        System.out.println("]");
+        
+        System.out.println("\nIngrese el número a buscar: ");
+        int buscado = entrada.nextInt();
+        
+        // Llamada a la función de búsqueda
+        int posicion = buscarBinario(arrayDeNumeros, buscado);
+        
+        // Evaluación del retorno de la función
+        if (posicion != -1) {
+            System.out.println("\n---------");
+            System.out.println("Número encontrado en la posición: " + posicion);
+            System.out.println("---------");
+        } else {
+            System.err.println("Número NO encontrado (Código de retorno: " + posicion + ")");
+        }
+        
+        
+    }
 
-		// Variables para los extremos del arreglo
-		int inicio = 0;
-		int fin = numeros.length - 1;
+    /**
+     * Realiza una búsqueda binaria sobre un arreglo ordenado.
+     * 
+     * @param arreglo El array de enteros ordenados donde buscar.
+     * @param elemento El número entero que se desea encontrar.
+     * @return El índice del elemento si se encuentra; de lo contrario, -1.
+     */
+    public static int buscarBinario(int[] arreglo, int elemento) {
+        int inicio = 0;
+        int fin = arreglo.length - 1;
 
-		// Variable para saber si encontramos el número
-		boolean encontrado = false;
+        while (inicio <= fin) {
+            int medio = (inicio + fin) / 2;
 
-		// Expresamos cuántos elementos tiene el array
-		System.out.println("Se buscará entre "+numeros.length+ " elementos");
-		Thread.sleep(1000);
-		
-		/*-------BÚSQUEDA BINARIA--------*/
-		// Mientras el rango de búsqueda sea válido
-		while (inicio <= fin) {
-			// Calculamos la posición del medio
-			int medio = (inicio + fin) / 2;
-			
-			// Mostramos en consola qué posición y número estamos probando
-			System.out.println("Probando posición " + medio + " con valor " + numeros[medio]);
-			Thread.sleep(2000);
-			
-			// Comparamos el valor del medio con el número buscado
-			if (numeros[medio] == buscado) {
-				
-				System.out.println("\n---------");
-				System.out.println("Número encontrado en la posición: " + medio);
-				System.out.println("---------");
-				encontrado = true;
-				break; // Salimos del bucle
-			}
+            if (arreglo[medio] == elemento) {
+                return medio; 
+            }
 
-			// Si el número en el medio es menor, buscamos en la mitad derecha
-			if (numeros[medio] < buscado) {
-				System.err.println("El número es mayor a " + numeros[medio] );
-				inicio = medio + 1;
-			}
-			// Si es mayor, buscamos en la mitad izquierda
-			else {
-				System.err.println("El número es menor a " + numeros[medio] );
-				fin = medio - 1;
-			}
-			
-			
-		}
-
-		// Si salimos del bucle y no lo encontramos
-		if (!encontrado) {
-			System.err.println("Número NO encontrado.");
-		}
-	}
+            if (arreglo[medio] < elemento) {
+                inicio = medio + 1;
+            } else {
+                fin = medio - 1;
+            }
+        }
+        return -1;
+    }
 }
